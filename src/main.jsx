@@ -1,7 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import DeferredParticleEffect from './components/common/effects/DeferredParticleEffect.jsx';
 import RouteFrame from './components/common/RouteFrame.jsx';
 import RecoveryPage from './components/pages/RecoveryPage.jsx';
 import HomePage from './components/pages/HomePage.jsx';
@@ -25,7 +24,6 @@ const router = createBrowserRouter([{
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <DeferredParticleEffect />
     <RouterProvider router={router} />
   </StrictMode>,
 );

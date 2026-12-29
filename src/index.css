@@ -2,12 +2,42 @@
 @import "tailwindcss";
 
 @theme {
-  --color-blue: #0f53ea;
-  --color-light-blue: #afc2f4;
-  --color-surface-blue: #f2f6ff;
-  --color-control-hover: #f1f5ff;
-  --color-blue-hover: #0b42bf;
-  --color-blue-active: #09369c;
+  /* Official Rice palette, grouped by the supplied brand references. */
+  --color-rice-blue: #00205B;
+  --color-rice-gray: #7C7E7F;
+
+  --color-rice-light-blue-gray: #ADC7DC;
+  --color-rice-light-gray: #E0E2E6;
+  --color-rice-bright-blue: #9FDDF9;
+  --color-rice-medium-blue: #4D9AD4;
+  --color-rice-rich-blue: #0A509E;
+  --color-rice-midnight-blue: #13133E;
+  --color-rice-dark-gray: #44474F;
+  --color-rice-dark-blue-gray: #303B61;
+
+  --color-rice-warm-yellow: #E9A139;
+  --color-rice-brick-red: #C04829;
+  --color-rice-burgundy: #68132E;
+  --color-rice-shadow-purple: #362E52;
+  --color-rice-leaf-emerald: #005B50;
+  --color-rice-tree-green: #00432C;
+  --color-rice-grass-green: #359245;
+  --color-rice-bright-green: #A5C151;
+
+  --color-card-surface: color-mix(in srgb, var(--color-rice-light-blue-gray) 28%, white);
+  --color-card-border: var(--color-rice-light-blue-gray);
+
+  /* Semantic roles keep every page and the particle canvas in sync. */
+  --color-blue: var(--color-rice-blue);
+  --color-light-blue: var(--color-rice-light-blue-gray);
+  --color-surface-blue: color-mix(in srgb, var(--color-rice-light-blue-gray) 18%, white);
+  --color-control-hover: color-mix(in srgb, var(--color-rice-bright-blue) 20%, white);
+  --color-blue-hover: var(--color-rice-rich-blue);
+  --color-blue-active: var(--color-rice-midnight-blue);
+  --color-slate-200: var(--color-rice-light-gray);
+  --color-slate-600: var(--color-rice-dark-gray);
+  --color-slate-700: var(--color-rice-dark-gray);
+  --color-slate-900: var(--color-rice-blue);
 }
 
 html {
@@ -47,10 +77,12 @@ main > div, main a { min-width: 0; }
 }
 
 /* Stable reading surfaces: feedback changes color, never content position. */
-.quiet-card { transition: background-color 140ms ease-out, border-color 140ms ease-out; }
+.quiet-card {
+  background-color: var(--color-card-surface);
+  border: 2px solid var(--color-card-border);
+  transition: background-color 140ms ease-out, border-color 140ms ease-out; }
 a:hover .quiet-card, a:focus-visible .quiet-card {
-  background-color: color-mix(in srgb, var(--color-light-blue) 14%, var(--color-white));
-  border-color: var(--color-blue);
+  background-color: color-mix(in srgb, var(--color-light-blue) 45%, var(--color-white));
 }
 .section-emphasis, .nav-label {
   background-image: linear-gradient(var(--color-light-blue), var(--color-light-blue));
@@ -60,11 +92,14 @@ a:hover .quiet-card, a:focus-visible .quiet-card {
   -webkit-box-decoration-break: clone;
 }
 .section-emphasis { background-size: 100% 0.5em; }
-.nav-label { background-size: 0% 0.45em; transition: background-size 150ms ease-out; }
+.nav-label { background-image: linear-gradient(var(--color-rice-warm-yellow), var(--color-rice-warm-yellow)); background-size: 0% 0.45em; transition: background-size 150ms ease-out; }
 [aria-current="page"] .section-emphasis { background-size: 100% 0.45em; }
-a:hover .nav-label, a:focus-visible .nav-label { background-size: 100% 0.45em; }
+a:hover .nav-label, a:focus-visible .nav-label { background-image: linear-gradient(var(--color-rice-warm-yellow), var(--color-rice-warm-yellow)); background-size: 100% 0.45em; }
 @media (prefers-reduced-motion: reduce) {
-  .quiet-card { transition: none; }
+  .quiet-card {
+  background-color: var(--color-card-surface);
+  border: 2px solid var(--color-card-border);
+  transition: none; }
 }
 
 body { margin: 0; color: var(--color-slate-900); background: var(--color-white); }
@@ -77,27 +112,21 @@ h2 { line-height: 1.4; }
 .social-link:hover svg { fill: currentColor; }
 
 #root { isolation: isolate; min-height: 100dvh; }
-.animation-toggle {
-  position: fixed;
-  inset-inline-end: 1rem;
-  inset-block-end: 1rem;
-  z-index: 40;
-  min-height: 44px;
-  padding: 0.5rem 0.875rem;
-  border: 1px solid var(--color-light-blue);
-  border-radius: 4px;
-  background: var(--color-white);
-  color: var(--color-blue);
-  font-size: 0.875rem;
-}
-.animation-toggle:hover { background: var(--color-control-hover); }
-.home-introduction { display: grid; gap: 1.5rem; }
-.home-mission { max-width: 36rem; }
-.campus-photo { display: block; width: 100%; height: auto; }
-@media (min-width: 1024px) {
-  .home-introduction { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
-  .campus-photo { aspect-ratio: 3.2 / 1; height: auto; object-fit: cover; object-position: center 46%; }
-}
 @media (prefers-reduced-motion: reduce) {
   .nav-label { transition: none; }
 }
+
+.rice-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  background: var(--color-rice-warm-yellow);
+  color: var(--color-rice-blue);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.rice-cta:hover { background: var(--color-rice-bright-blue); }

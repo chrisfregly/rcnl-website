@@ -42,7 +42,7 @@ The user confirmed preserving the Rice Computational Neuromechanics Lab name, ex
 
 No new visual direction or voice requirements were established during init.
 
-Subsequent user direction: retain the animated particle background and thick blue heading highlights, and incorporate a real Rice University campus photo on the homepage. Animation must retain pause support and respect reduced-motion preferences.
+Subsequent user direction: use the official Rice palette, a Rice blue navbar, and the campus photo from the original RCNL homepage. Remove the animated particle background. Cards use a light blue-gray fill and stronger borders. The homepage uses a photo-led introduction, the lab mission, and links to research, publications, and people.
 
 ## Evidence on Hand
 

@@ -2,7 +2,7 @@ import SearchInput from '../common/SearchInput';
 import { useState } from "react";
 import Footer from "../common/Footer";
 import Navbar from "../common/Navbar";
-import UnderlineEffect from "../common/effects/UnderlineEffect";
+import PageIntro from "../common/PageIntro";
 import publications from "../../data/publications.json"
 
 function PublicationsPage() {
@@ -18,21 +18,18 @@ function PublicationsPage() {
     <div className="flex min-h-dvh flex-col">
       <Navbar />
 
-      <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col items-center w-full px-8 text-slate-900">
+      <main id="main-content" tabIndex={-1} className="directory-page flex-1 flex flex-col items-center w-full px-8 text-slate-900">
         <div className="max-w-[72em] w-full flex flex-col">
           
-          <div className="mt-12">
-            <div className="flex flex-col justify-between w-full md:flex-row md:items-start gap-6">
-              <div className="min-w-0">
-              <h1 className="text-4xl font-bold">
-                <UnderlineEffect underline={true}>Publications</UnderlineEffect>
-              </h1>
-            <div className="flex flex-col mt-4 text-sm text-slate-600">
-              <p>† corresponding author</p>
-              <p>§ high school student supervised by Dr. Fregly</p>
-              <p>* graduate student/post-doctoral fellow supervised by Dr. Fregly</p>
-            </div>
+          <div className="w-full">
+            <PageIntro title="Publications">
+              <div className="page-intro-notes">
+                <p>† corresponding author</p>
+                <p>* graduate student/post-doctoral fellow supervised by Dr. Fregly</p>
               </div>
+            </PageIntro>
+            <div className="directory-toolbar">
+              <p className="directory-section-label">Explore the publication library</p>
               <div className="w-full py-1 text-sm md:max-w-80 md:shrink-0">
                 <label htmlFor="publications-search" className="sr-only">Search publications</label>
                 <SearchInput id="publications-search" placeholder="Title, author, journal, or date" value={search} onChange={setSearch} />
@@ -47,7 +44,7 @@ function PublicationsPage() {
                 {search && <button type="button" className="mt-4 min-h-11 px-4 py-2 bg-blue text-white" onClick={() => { setSearch(''); document.getElementById('publications-search')?.focus(); }}>Clear search</button>}
               </div>
             )}
-            <div className="grid grid-cols-1 gap-4 mt-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {
                 pubs.map(publication => 
                   <Publication key={publication.title} title={publication.title} journal={publication.journal} volume={publication.volume} authors={publication.authors} date={publication.date} file={publication.file} />)
@@ -75,13 +72,14 @@ function Publication({title, journal, volume, authors, date, file}) {
             <h2 className="text-lg font-bold">{title}</h2>
             <p className="text-sm font-normal">
               {authors
-                .map(author => `${author.name}${author.tag === "postgraduate" ? "*" : ""}${author.tag === "highschool" ? "§" : ""}${author.tag === "corresponding_author" ? "†" : ""}`)
+                .map(author => `${author.name}${author.tag === "postgraduate" ? "*" : ""}${author.tag === "corresponding_author" ? "†" : ""}`)
                 .join(", ")}
             </p>
           </div>
-          <div>
+          <div className="directory-card-footer">
             <p className="text-sm font-bold text-blue">{journal} {volume ? `Volume ${volume}` : ""}</p>
             <p className="text-sm font-normal">Published {date}</p>
+            <span className="directory-card-action">Read publication <span aria-hidden="true">↗</span></span>
           </div>
         </div>
       </div>

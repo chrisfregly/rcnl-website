@@ -1,6 +1,6 @@
 import { cloneElement } from "react";
 import Navbar from "../common/Navbar";
-import UnderlineEffect from "../common/effects/UnderlineEffect";
+import PageIntro from "../common/PageIntro";
 import { MdEmail } from "react-icons/md";
 import { FaPhoneAlt } from "react-icons/fa";
 import { BiSolidPrinter } from "react-icons/bi";
@@ -12,14 +12,13 @@ function ContactPage() {
     <div className="flex min-h-dvh flex-col">
       <Navbar />
 
-      <main id="main-content" tabIndex={-1} className="flex flex-col items-center w-full px-8 flex-1 text-slate-900">
+      <main id="main-content" tabIndex={-1} className="directory-page flex flex-col items-center w-full px-8 flex-1 text-slate-900">
         <div className="max-w-[72em] w-full flex flex-col">
           
-          <h1 className="mt-12 text-4xl font-bold">
-            <UnderlineEffect underline={true}>Contact</UnderlineEffect>
-          </h1>
+          <PageIntro title="Contact" />
+          <div className="directory-toolbar"><p className="directory-section-label">Contact details & location</p></div>
 
-          <div className="grid w-full grid-cols-1 gap-4 mt-4 lg:grid-cols-2 lg:gap-8 md:mt-8">
+          <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-8">
             <div className="flex justify-center w-full md:justify-start">
               <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
                 <Contact name={"Email"} href={"mailto:fregly@rice.edu"} info={"fregly@rice.edu"} icon={<MdEmail />} />
@@ -34,7 +33,10 @@ function ContactPage() {
               </div>
             </div>
 
-            <iframe title="Rice University mechanical engineering location" loading="lazy" className="w-full border h-72 lg:h-full border-slate-200 rounded-xl md:rounded-2xl" allowFullScreen={true}  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3464.9925263890127!2d-95.40280908488693!3d29.719975740782047!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x68cceacce233949!2sDepartment+of+Mechanical+Engineering+and+Materials+Science!5e0!3m2!1sen!2sus!4v1501714104659" />
+            <figure className="contact-map flex flex-col">
+            <iframe title="Ryon Lab, Rice University location" loading="lazy" className="w-full h-80 flex-1 min-h-80" allowFullScreen={true}  src="https://www.google.com/maps?q=Ryon+Lab+Rice+University+Houston&z=17&output=embed" />
+              <figcaption><p className="font-bold">Ryon Lab</p><p className="text-sm text-slate-600">Rice University · Houston, Texas</p></figcaption>
+            </figure>
           </div>
 
         </div>
@@ -52,8 +54,8 @@ function Contact({name, href, info, icon}) {
   return (
     <a href={href} target="_blank" rel="noreferrer">
       <div className="flex flex-col justify-between gap-6 w-full h-full min-h-40 quiet-card border border-slate-200 p-4 bg-white">
-        <div className="flex items-center justify-start">
-          { icon ? cloneElement(icon, {"aria-hidden": true, className: "fill-blue text-xl"}) : <></> }
+        <div className="contact-icon">
+          { icon ? cloneElement(icon, {"aria-hidden": true, className: "text-xl"}) : <></> }
         </div>
         <div className="relative top-0">
           <h2 className="font-bold">{name}</h2>

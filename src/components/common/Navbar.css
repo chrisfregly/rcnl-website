@@ -5,3 +5,19 @@
 .nav-mobile { max-height: calc(100dvh - var(--nav-header-height, 72px)); }
 
 .nav-row { gap: clamp(8px, 2vw, 16px); }
+
+/* Slim accents preserve white link contrast against Rice blue. */
+.site-nav .section-emphasis, .site-nav .nav-label {
+  background-position: 0 100%;
+  padding-bottom: 0.25rem;
+}
+.site-nav [aria-current="page"] .section-emphasis {
+  background-image: linear-gradient(var(--color-rice-bright-blue), var(--color-rice-bright-blue));
+  background-size: 100% 2px;
+}
+.site-nav a:hover .nav-label, .site-nav a:focus-visible .nav-label {
+  background-size: 100% 2px;
+}
+.site-nav :where(a, button):focus-visible {
+  outline-color: var(--color-rice-bright-blue);
+}

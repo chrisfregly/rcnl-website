@@ -1,33 +1,53 @@
 import { Link } from 'react-router-dom';
 import Navbar from '../common/Navbar';
 import Footer from '../common/Footer';
-import UnderlineEffect from '../common/effects/UnderlineEffect';
+import './HomePage.css';
+
+const pathways = [
+  { number: '01', title: 'Research', description: 'Computational approaches to walking rehabilitation, joint mechanics, and personalized treatment design.', to: '/research', label: 'View projects' },
+  { number: '02', title: 'Publications', description: 'Explore the publications behind our models, methods, and investigations of human movement.', to: '/publications', label: 'Browse publications' },
+  { number: '03', title: 'People', description: 'Get to know the researchers, students, and faculty collaborators who bring this work together.', to: '/people', label: 'Meet the team' },
+];
 
 function HomePage() {
   return (
     <div className="flex min-h-dvh flex-col">
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="flex-1 w-full px-8 pb-24 text-slate-900">
-        <div className="mx-auto max-w-[72em] pt-12 sm:pt-16">
-          <div className="home-introduction">
-            <h1 className="text-3xl font-bold sm:text-5xl lg:text-[3.5rem]">
-              Rice <UnderlineEffect underline>Computational Neuromechanics</UnderlineEffect> Lab
-            </h1>
-            <div className="home-mission">
-              <p className="text-base leading-relaxed text-slate-700 lg:text-lg">
-                Making model-based personalized treatment design for neurologic and orthopedic movement impairments a clinical reality
-              </p>
-              <Link to="/overview" className="primary-link mt-6 inline-flex min-h-11 items-center rounded-sm bg-blue px-6 py-3 text-base text-white">Learn More</Link>
+      <main id="main-content" tabIndex={-1} className="home-page flex-1 text-slate-900">
+        <div className="home-shell">
+          <section className="home-hero" aria-labelledby="home-title">
+            <div className="home-hero-copy">
+              <p className="home-eyebrow">Rice University · RCNL</p>
+              <h1 id="home-title">Rice Computational <span>Neuromechanics</span> Lab</h1>
+              <p className="home-hero-summary">Computer models of human movement for personalized treatment research.</p>
+              <Link to="/overview" className="rice-cta home-hero-link">About the lab <span aria-hidden="true">↗</span></Link>
             </div>
-          </div>
-          <figure className="mt-10 min-w-0 lg:mt-12">
-            <img src="/assets/campus/rice-lovett-hall.jpg" alt="Lovett Hall and its courtyard on the Rice University campus" width="1088" height="680" fetchPriority="high" className="campus-photo border border-slate-200" />
-            <figcaption className="mt-3 text-sm leading-relaxed text-slate-700">
-              Lovett Hall, Rice University. Photo by{' '}
-              <a className="underline" href="https://commons.wikimedia.org/wiki/File:Rice_University.jpg">Anatol Stefanowitsch</a>
-              {' (cropped on desktop) · '}<a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
-            </figcaption>
-          </figure>
+            <figure className="home-hero-photo">
+              <img src="/assets/campus/rice-original-home.jpg" alt="Tree-lined lawn and statue on the Rice University campus" width="1920" height="1080" fetchPriority="high" />
+              <figcaption>Rice University campus</figcaption>
+            </figure>
+          </section>
+
+          <section className="home-vision" aria-labelledby="home-vision-title">
+            <div>
+              <h2 id="home-vision-title">Our vision</h2>
+            </div>
+            <div className="home-vision-copy">
+              <p>Making model-based personalized treatment design for neurologic and orthopedic movement impairments a clinical reality.</p>
+              <p>We study how computer models of an individual’s body and movement can help guide treatment design, connecting computational research with questions about human movement.</p>
+            </div>
+          </section>
+
+          <section className="home-pathways" aria-label="Explore the lab">
+            {pathways.map(pathway => (
+              <Link key={pathway.to} to={pathway.to} className="home-pathway quiet-card">
+                <span className="home-pathway-number" aria-hidden="true">{pathway.number}</span>
+                <h2>{pathway.title}</h2>
+                <p>{pathway.description}</p>
+                <span className="home-pathway-link">{pathway.label} <span aria-hidden="true">↗</span></span>
+              </Link>
+            ))}
+          </section>
         </div>
       </main>
       <Footer />

@@ -67,15 +67,15 @@ function Navbar() {
         onBlur={event => {
           if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
         }}
-        className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white px-8 py-3">
+        className="site-nav sticky top-0 z-50 w-full border-b border-rice-rich-blue bg-blue text-white px-8 py-3">
         <div ref={rowRef} className="nav-row mx-auto flex w-full max-w-[72em] items-center justify-between gap-4">
           <Link ref={logoRef} className="shrink-0" to="/" aria-label="RCNL home" onClick={() => setOpen(false)}>
-            <Logo aria-hidden="true" className="h-6 sm:h-7 md:h-8 fill-blue" />
+            <Logo aria-hidden="true" className="h-6 sm:h-7 md:h-8 fill-white" />
           </Link>
-          <div ref={linksRef} className="nav-desktop text-sm text-slate-900" data-collapsed={collapsed} aria-hidden={collapsed || undefined} inert={collapsed}>{links}</div>
+          <div ref={linksRef} className="nav-desktop text-sm" data-collapsed={collapsed} aria-hidden={collapsed || undefined} inert={collapsed}>{links}</div>
           <button ref={toggleRef} type="button" aria-label={open ? 'Close navigation' : 'Open navigation'}
             aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}
-            hidden={!collapsed} className="nav-toggle h-11 w-11 shrink-0 items-center justify-center text-blue">
+            hidden={!collapsed} className="nav-toggle h-11 w-11 shrink-0 items-center justify-center text-white">
             {open ? <MdClose aria-hidden="true" className="text-2xl" /> : <GiHamburgerMenu aria-hidden="true" className="text-xl" />}
           </button>
         </div>

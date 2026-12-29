@@ -1,7 +1,14 @@
 import Footer from "../common/Footer";
 import Navbar from "../common/Navbar";
-import UnderlineEffect from "../common/effects/UnderlineEffect";
+import PageIntro from "../common/PageIntro";
 import people from "../../data/people.json"
+
+const groups = [
+  { title: 'Lab Director', id: 'lab-director', roles: ['Lab Director', 'Lab Lab'] },
+  { title: 'Faculty Collaborators', id: 'faculty-collaborators', roles: ['Faculty Collaborator'] },
+  { title: 'Research Staff', id: 'research-staff', roles: ['Research Staff'] },
+  { title: 'Students', id: 'students', roles: ['Student'] },
+];
 
 function PeoplePage() {
 
@@ -9,18 +16,28 @@ function PeoplePage() {
     <div className="flex min-h-dvh flex-col">
       <Navbar />
 
-      <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col items-center w-full px-8 text-slate-900">
+      <main id="main-content" tabIndex={-1} className="directory-page people-page flex-1 flex flex-col items-center w-full px-8 text-slate-900">
         <div className="max-w-[72em] w-full flex flex-col">
           
-          <div className="mt-12">
-            <h1 className="text-4xl font-bold">
-              <UnderlineEffect underline={true}>People</UnderlineEffect>
-            </h1>
-            <div className="grid grid-cols-1 mt-4 sm:grid-cols-2 lg:grid-cols-3 gap-y-4 sm:gap-y-6 md:gap-y-8 gap-x-4 md:mt-8">
-              {
-                people.map(person => 
-                  <Person key={person.name} name={person.name} titles={person.titles} role={person.role} description={person.description} website={person.website} email={person.email} image={person.image} />)
-              }
+          <div className="w-full">
+            <PageIntro title="People" />
+            <nav className="people-jump-links" aria-label="People sections">
+              {groups.map(group => <a key={group.id} href={`#${group.id}`}>{group.title}</a>)}
+            </nav>
+            <div className="people-groups">
+              {groups.map((group, index) => (
+                <section key={group.id} aria-labelledby={group.id}>
+                  <h2 id={group.id} className="people-section-heading">
+                    <span className="people-section-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    {group.title}
+                  </h2>
+                  <div className="people-grid">
+                    {people.filter(person => group.roles.includes(person.role)).map(person => (
+                      <Person key={person.name} {...person} />
+                    ))}
+                  </div>
+                </section>
+              ))}
             </div>
           </div>
           
@@ -46,7 +63,7 @@ function Person({name, titles, role, description, website, email, image}) {
         </div>
         <div className="flex flex-col min-w-0 flex-1">
           <p className="text-sm font-bold text-blue">{role}</p>
-          <h2 className="text-lg font-bold">{name}{titles?.length > 0 ? "," : ""} {(titles || []).join(", ")}</h2>
+          <h3 className="text-lg font-bold">{name}{titles?.length > 0 ? "," : ""} {(titles || []).join(", ")}</h3>
           <p className="text-sm font-normal">{description}</p>
         </div>
       </div>
